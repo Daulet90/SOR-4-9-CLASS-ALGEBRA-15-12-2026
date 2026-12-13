@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БЖБ №4 · Алгебра · 9Ә</title>
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6675; --line:#d7dce3; --bg:#f6f7f9;
+    --accent:#1d3a6b; --accent-soft:#e8eef7; --ok:#1e6b3a; --bad:#9b1c1c; --warn:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Times New Roman",Georgia,serif;font-size:18px;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px}
+  h1{font-size:24px;margin:0 0 4px;text-align:center;letter-spacing:.3px}
+  h2{font-size:19px;margin:0 0 12px}
+  .sub{text-align:center;color:var(--muted);margin:0 0 4px}
+  .topic{text-align:center;font-style:italic;margin:8px 0 18px}
+  hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+  label.f{display:block;font-size:15px;color:var(--muted);margin:14px 0 4px;font-family:Arial,Helvetica,sans-serif}
+  input[type=text],select{width:100%;padding:10px 12px;font-size:17px;border:1px solid #b9c1cc;border-radius:4px;background:#fff;font-family:inherit;color:var(--ink)}
+  input[type=text]:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:16px;padding:10px 20px;border-radius:4px;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+  .btn:disabled{background:#aab3bf;border-color:#aab3bf;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .btn.ghost:disabled{color:#aab3bf;border-color:#d0d5dc;background:#fff}
+  .info{font-size:15px;color:var(--muted);font-family:Arial,Helvetica,sans-serif;margin-top:16px}
+  .info li{margin:3px 0}
+  .center{text-align:center}
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);font-family:Arial,Helvetica,sans-serif}
+  .bar .in{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+  .timer{font-variant-numeric:tabular-nums;font-size:18px;font-weight:bold;color:var(--accent)}
+  .timer.low{color:var(--bad)}
+  .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+  .dot{width:34px;height:34px;border:1px solid #b9c1cc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;background:#fff;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+  .dot.done{background:var(--accent-soft);border-color:var(--accent)}
+  .dot.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .qhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+  .qhead .pts{font-size:14px;color:var(--muted);font-family:Arial,Helvetica,sans-serif;white-space:nowrap}
+  .qtext{margin-bottom:10px}
+  .part{border-left:3px solid var(--accent-soft);padding:6px 0 6px 12px;margin:14px 0}
+  .part .pl{margin-bottom:6px}
+  .ansrow{display:flex;align-items:center;gap:8px}
+  .ansrow .lead{white-space:nowrap}
+  .keys{display:flex;gap:8px;margin-top:6px}
+  .key{min-width:52px;padding:6px 12px;font-size:20px;border:1px solid #b9c1cc;background:#f3f5f8;border-radius:4px;cursor:pointer;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+  .key:active{background:var(--accent-soft)}
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin:6px 0;cursor:pointer}
+  .opt input{width:18px;height:18px}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .nav{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  .hint{font-size:14px;color:var(--muted);font-family:Arial,Helvetica,sans-serif}
+  /* modal */
+  .ov{position:fixed;inset:0;background:rgba(20,28,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .ov.show{display:flex}
+  .modal{background:#fff;max-width:440px;width:100%;border-radius:6px;padding:22px;border-top:4px solid var(--warn)}
+  .modal.blue{border-top-color:var(--accent)}
+  .modal h3{margin:0 0 8px;font-size:19px}
+  .modal p{margin:6px 0 14px}
+  .res-score{font-size:44px;text-align:center;color:var(--accent);margin:8px 0}
+  table.r{width:100%;border-collapse:collapse;font-size:15px;font-family:Arial,Helvetica,sans-serif;margin-top:10px}
+  table.r td,table.r th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  table.r th{background:#f3f5f8}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warnc{color:var(--warn)}
+  .hidden{display:none}
+  @media (max-width:520px){ .card{padding:16px} body{font-size:17px} h1{font-size:21px} }
+</style>
+</head>
+<body>
+
+<!-- ===== Бастапқы терезе ===== -->
+<div id="scrStart" class="wrap">
+  <div class="card">
+    <h1>Бөлім бойынша жиынтық бағалау №4</h1>
+    <p class="sub">Пән: <b>Алгебра</b> · 9-сынып</p>
+    <p class="topic">Тақырып: «Шексіз кемімелі геометриялық прогрессия. Мәтінді есептерді шығару»</p>
+    <p class="sub" style="font-size:16px">Математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</p>
+    <hr>
+    <label class="f" for="fio">Аты-жөніңіз (Тегі, аты)</label>
+    <input type="text" id="fio" autocomplete="off" placeholder="Введите ФИ">
+    <label class="f" for="cls">Сынып</label>
+    <select id="cls">
+      <option value="">— таңдаңыз —</option>
+      <option value="9Ә">9Ә</option>
+    </select>
+    <label class="f" for="var">Нұсқа</label>
+    <select id="var">
+      <option value="">— таңдаңыз —</option>
+      <option value="1">1-нұсқа</option>
+      <option value="2">2-нұсқа</option>
+    </select>
+    <ul class="info">
+      <li>Орындау уақыты – <b>25 минут</b>. Уақыт біткенде тест автоматты түрде аяқталады.</li>
+      <li>Ең жоғары балл – <b>13</b>. Барлығы 7 тапсырма.</li>
+      <li>Тест кезінде бетті жасыруға (басқа қосымшаға, қойындыға өтуге) болмайды – бұл жағдайда баға <b>1 балға</b> төмендетіледі.</li>
+      <li>Сандық жауапта «−» және «/» батырмаларын пайдаланыңыз. Ондық бөлшекті үтірмен жазуға болады.</li>
+    </ul>
+    <div class="center" style="margin-top:18px">
+      <button class="btn" id="btnStart" disabled>Әрі қарай</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Тест ===== -->
+<div id="scrTest" class="hidden">
+  <div class="bar"><div class="in">
+    <span id="who"></span>
+    <span class="timer" id="timer">25:00</span>
+  </div></div>
+  <div class="wrap">
+    <div class="dots" id="dots"></div>
+    <div class="card" id="qcard"></div>
+  </div>
+</div>
+
+<!-- ===== Нәтиже ===== -->
+<div id="scrRes" class="wrap hidden">
+  <div class="card" id="resCard"></div>
+</div>
+
+<!-- Ескерту терезесі -->
+<div class="ov" id="ovWarn"><div class="modal">
+  <h3>Ескерту!</h3>
+  <p id="warnText"></p>
+  <div class="center"><button class="btn" id="btnWarnOk">Түсіндім, жалғастыру</button></div>
+</div></div>
+
+<!-- Аяқтауды растау -->
+<div class="ov" id="ovConfirm"><div class="modal blue">
+  <h3>Тестті аяқтау</h3>
+  <p id="confirmText"></p>
+  <div class="nav" style="margin-top:6px">
+    <button class="btn ghost" id="btnConfNo">Оралу</button>
+    <button class="btn" id="btnConfYes">Аяқтау</button>
+  </div>
+</div></div>
+
+<script>
+/* ================= БАПТАУ ================= */
+// Apps Script веб-қосымшасының сілтемесін осында қойыңыз:
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5Qonm9nQtkONgvuDrsGT3ywmGCLICuJTHvQsrUAa4h7h6815dsZFdWj9BXSRVQXxP/exec";
+const TEST_MINUTES = 25;
+const MAX_SCORE = 13;
+const TEST_NAME = "БЖБ №4 Алгебра 9Ә";
+
+/* ================= ТАПСЫРМАЛАР ================= */
+const f = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+const VARIANTS = {
+ 1: [
+  { pts:1, text:`Шексіз кемімелі геометриялық прогрессияның бірінші мүшесі b<sub>1</sub> = 12, еселігі q = ${f(1,3)}. Прогрессияның қосындысын табыңыз.`,
+    parts:[ {lead:"S =", type:"num", ans:18} ] },
+  { pts:2, text:`0,(36) периодты ондық бөлшегі 0,36 + 0,0036 + 0,000036 + … шексіз кемімелі геометриялық прогрессиясының қосындысы түрінде жазылған.`,
+    parts:[
+      {label:"а) Прогрессияның еселігін табыңыз.", lead:"q =", type:"num", ans:0.01},
+      {label:"ә) 0,(36) бөлшегін жай бөлшекке айналдырыңыз (қысқартылмайтын бөлшек түрінде).", lead:"0,(36) =", type:"num", ans:4/11, irr:true}
+    ] },
+  { pts:2, text:`0,2(3) периодты ондық бөлшегін жай бөлшекке айналдырыңыз.`,
+    parts:[
+      {label:"а) Шексіз кемімелі геометриялық прогрессия қосындысының формуласын қолданып жазылған дұрыс өрнекті таңдаңыз.", type:"mc", ans:0,
+       opts:[ `0,2 + ${f("0,03","1 − 0,1")}`, `0,2 + ${f("0,3","1 − 0,1")}`, `${f("0,23","1 − 0,01")}`, `${f("0,03","1 − 0,1")}` ]},
+      {label:"ә) 0,2(3) бөлшегін қысқартылмайтын жай бөлшек түрінде жазыңыз.", lead:"0,2(3) =", type:"num", ans:7/30, irr:true}
+    ] },
+  { pts:2, text:`Шексіз кемімелі геометриялық прогрессияның қосындысы S = 24, ал бірінші мүшесі b<sub>1</sub> = 16.`,
+    parts:[
+      {label:"а) Прогрессияның еселігін табыңыз.", lead:"q =", type:"num", ans:1/3},
+      {label:"ә) Прогрессияның үшінші мүшесін табыңыз (жай бөлшек түрінде).", lead:"b<sub>3</sub> =", type:"num", ans:16/9}
+    ] },
+  { pts:2, text:`Доп 10 м биіктіктен еденге түсіп кетті. Әр соғылғаннан кейін ол алдыңғы биіктігінің жартысына көтеріледі. Доптың көтерілу биіктіктері 5; 2,5; 1,25; … шексіз кемімелі геометриялық прогрессия құрайды.`,
+    parts:[
+      {label:"а) Доптың барлық көтерілу биіктіктерінің қосындысын табыңыз (м).", lead:"S =", type:"num", ans:10},
+      {label:"ә) Доп тоқтағанға дейін жүріп өткен толық жолды табыңыз (м).", lead:"Жол =", type:"num", ans:30}
+    ] },
+  { pts:2, text:`Амфитеатрдың бірінші қатарында 20 орын бар, ал әрбір келесі қатарда алдыңғысынан 3 орын артық. Амфитеатрда барлығы 15 қатар бар.`,
+    parts:[
+      {label:"а) 15-қатардағы орын санын табыңыз.", lead:"a<sub>15</sub> =", type:"num", ans:62},
+      {label:"ә) Амфитеатрдағы барлық орын санын табыңыз.", lead:"S<sub>15</sub> =", type:"num", ans:615}
+    ] },
+  { pts:2, text:`Бірінші күні жаңалықты 3 адам білді. Әрбір келесі күні жаңалықты жаңадан білген адамдар саны алдыңғы күнге қарағанда 3 есе артып отырды.`,
+    parts:[
+      {label:"а) Бесінші күні жаңалықты неше адам жаңадан білді?", lead:"b<sub>5</sub> =", type:"num", ans:243},
+      {label:"ә) 5 күнде жаңалықты барлығы неше адам білді?", lead:"S<sub>5</sub> =", type:"num", ans:363}
+    ] }
+ ],
+ 2: [
+  { pts:1, text:`Шексіз кемімелі геометриялық прогрессияның бірінші мүшесі b<sub>1</sub> = 15, еселігі q = ${f(2,5)}. Прогрессияның қосындысын табыңыз.`,
+    parts:[ {lead:"S =", type:"num", ans:25} ] },
+  { pts:2, text:`0,(45) периодты ондық бөлшегі 0,45 + 0,0045 + 0,000045 + … шексіз кемімелі геометриялық прогрессиясының қосындысы түрінде жазылған.`,
+    parts:[
+      {label:"а) Прогрессияның еселігін табыңыз.", lead:"q =", type:"num", ans:0.01},
+      {label:"ә) 0,(45) бөлшегін жай бөлшекке айналдырыңыз (қысқартылмайтын бөлшек түрінде).", lead:"0,(45) =", type:"num", ans:5/11, irr:true}
+    ] },
+  { pts:2, text:`0,1(6) периодты ондық бөлшегін жай бөлшекке айналдырыңыз.`,
+    parts:[
+      {label:"а) Шексіз кемімелі геометриялық прогрессия қосындысының формуласын қолданып жазылған дұрыс өрнекті таңдаңыз.", type:"mc", ans:0,
+       opts:[ `0,1 + ${f("0,06","1 − 0,1")}`, `0,1 + ${f("0,6","1 − 0,1")}`, `${f("0,16","1 − 0,01")}`, `${f("0,06","1 − 0,1")}` ]},
+      {label:"ә) 0,1(6) бөлшегін қысқартылмайтын жай бөлшек түрінде жазыңыз.", lead:"0,1(6) =", type:"num", ans:1/6, irr:true}
+    ] },
+  { pts:2, text:`Шексіз кемімелі геометриялық прогрессияның қосындысы S = 50, ал бірінші мүшесі b<sub>1</sub> = 40.`,
+    parts:[
+      {label:"а) Прогрессияның еселігін табыңыз.", lead:"q =", type:"num", ans:1/5},
+      {label:"ә) Прогрессияның үшінші мүшесін табыңыз (жай бөлшек түрінде).", lead:"b<sub>3</sub> =", type:"num", ans:8/5}
+    ] },
+  { pts:2, text:`Доп 12 м биіктіктен еденге түсіп кетті. Әр соғылғаннан кейін ол алдыңғы биіктігінің ${f(1,3)} бөлігіне көтеріледі. Доптың көтерілу биіктіктері 4; ${f(4,3)}; ${f(4,9)}; … шексіз кемімелі геометриялық прогрессия құрайды.`,
+    parts:[
+      {label:"а) Доптың барлық көтерілу биіктіктерінің қосындысын табыңыз (м).", lead:"S =", type:"num", ans:6},
+      {label:"ә) Доп тоқтағанға дейін жүріп өткен толық жолды табыңыз (м).", lead:"Жол =", type:"num", ans:24}
+    ] },
+  { pts:2, text:`Амфитеатрдың бірінші қатарында 18 орын бар, ал әрбір келесі қатарда алдыңғысынан 2 орын артық. Амфитеатрда барлығы 20 қатар бар.`,
+    parts:[
+      {label:"а) 20-қатардағы орын санын табыңыз.", lead:"a<sub>20</sub> =", type:"num", ans:56},
+      {label:"ә) Амфитеатрдағы барлық орын санын табыңыз.", lead:"S<sub>20</sub> =", type:"num", ans:740}
+    ] },
+  { pts:2, text:`Бірінші күні жаңалықты 2 адам білді. Әрбір келесі күні жаңалықты жаңадан білген адамдар саны алдыңғы күнге қарағанда 4 есе артып отырды.`,
+    parts:[
+      {label:"а) Бесінші күні жаңалықты неше адам жаңадан білді?", lead:"b<sub>5</sub> =", type:"num", ans:512},
+      {label:"ә) 5 күнде жаңалықты барлығы неше адам білді?", lead:"S<sub>5</sub> =", type:"num", ans:682}
+    ] }
+ ]
+};
+
+/* ================= КҮЙ ================= */
+let S = { fio:"", cls:"", v:"", tasks:[], answers:{}, cur:0, hides:0, started:0, endAt:0, finished:false, timerId:null, sentData:null };
+
+const $ = id => document.getElementById(id);
+
+/* ---------- Бастапқы терезе ---------- */
+function checkStart(){
+  const ok = $("fio").value.trim().length >= 3 && $("cls").value && $("var").value;
+  $("btnStart").disabled = !ok;
+}
+["fio","cls","var"].forEach(id => { $(id).addEventListener("input", checkStart); $(id).addEventListener("change", checkStart); });
+
+$("btnStart").addEventListener("click", () => {
+  S.fio = $("fio").value.trim().replace(/\s+/g," ");
+  S.cls = $("cls").value;
+  S.v = $("var").value;
+  S.tasks = VARIANTS[S.v];
+  S.started = Date.now();
+  S.endAt = S.started + TEST_MINUTES*60*1000;
+  $("who").textContent = `${S.fio} · ${S.cls} · ${S.v}-нұсқа`;
+  $("scrStart").classList.add("hidden");
+  $("scrTest").classList.remove("hidden");
+  buildDots(); render(0);
+  tick(); S.timerId = setInterval(tick, 500);
+  document.addEventListener("visibilitychange", onVis);
+  window.addEventListener("beforeunload", onUnload);
+});
+
+/* ---------- Таймер ---------- */
+function tick(){
+  const left = Math.max(0, S.endAt - Date.now());
+  const m = Math.floor(left/60000), s = Math.floor((left%60000)/1000);
+  const t = $("timer");
+  t.textContent = String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  t.classList.toggle("low", left <= 5*60*1000);
+  if(left <= 0 && !S.finished){ finish(true); }
+}
+
+/* ---------- Бетті жасыру ---------- */
+function onVis(){
+  if(S.finished) return;
+  if(document.visibilityState === "hidden"){
+    S.hides++;
+  } else {
+    $("warnText").innerHTML = `Сіз тест бетінен шықтыңыз (барлығы: <b>${S.hides}</b> рет). Тест жалғасады, бірақ бетті жасырған (қойындыны ауыстырған, қосымшадан шыққан) жағдайда бағаңыз <b>1 балға төмендетіледі</b>. Бұл туралы мұғалімге хабарланады.`;
+    $("ovWarn").classList.add("show");
+  }
+}
+$("btnWarnOk").addEventListener("click", () => $("ovWarn").classList.remove("show"));
+function onUnload(e){ if(!S.finished){ e.preventDefault(); e.returnValue=""; } }
+
+/* ---------- Навигация ---------- */
+function buildDots(){
+  $("dots").innerHTML = S.tasks.map((_,i)=>`<button class="dot" data-i="${i}">${i+1}</button>`).join("");
+  $("dots").querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => render(+d.dataset.i)));
+}
+function taskDone(i){
+  return S.tasks[i].parts.every((p,j) => { const a = S.answers[i+"_"+j]; return a !== undefined && String(a).trim() !== ""; });
+}
+function refreshDots(){
+  $("dots").querySelectorAll(".dot").forEach((d,i) => {
+    d.classList.toggle("cur", i===S.cur);
+    d.classList.toggle("done", taskDone(i) && i!==S.cur);
+  });
+}
+
+function render(i){
+  S.cur = i;
+  const t = S.tasks[i];
+  const ptsWord = t.pts === 1 ? "1 балл" : t.pts + " балл";
+  let h = `<div class="qhead"><h2>${i+1}-тапсырма</h2><span class="pts">[${ptsWord}]</span></div>`;
+  h += `<div class="qtext">${t.text}</div>`;
+  t.parts.forEach((p,j) => {
+    const key = i+"_"+j, val = S.answers[key];
+    h += `<div class="part">`;
+    if(p.label) h += `<div class="pl">${p.label}</div>`;
+    if(p.type === "mc"){
+      p.opts.forEach((o,k) => {
+        const sel = val === k;
+        h += `<label class="opt ${sel?"sel":""}"><input type="radio" name="r${key}" value="${k}" ${sel?"checked":""} data-key="${key}"> <span>${String.fromCharCode(65+k)})&nbsp; ${o}</span></label>`;
+      });
+    } else {
+      h += `<div class="ansrow"><span class="lead">${p.lead||""}</span>
+              <input type="text" inputmode="decimal" autocomplete="off" data-key="${key}" id="in${key}" value="${val!==undefined?escapeHtml(val):""}" placeholder="Жауап"></div>
+            <div class="keys">
+              <button type="button" class="key" data-ins="-" data-for="in${key}">−</button>
+              <button type="button" class="key" data-ins="/" data-for="in${key}">/</button>
+            </div>`;
+      if(p.irr) h += `<div class="hint">Жауапты a/b түрінде жазыңыз, мысалы 2/7</div>`;
+    }
+    h += `</div>`;
+  });
+  const last = i === S.tasks.length-1;
+  h += `<div class="nav">
+          <button class="btn ghost" id="bPrev" ${i===0?"disabled":""}>← Алдыңғы</button>
+          ${last ? `<button class="btn" id="bFinish">Тестті аяқтау</button>` : `<button class="btn" id="bNext">Келесі →</button>`}
+        </div>`;
+  $("qcard").innerHTML = h;
+
+  $("qcard").querySelectorAll('input[type=text]').forEach(inp => {
+    inp.addEventListener("input", () => { S.answers[inp.dataset.key] = inp.value; refreshDots(); });
+  });
+  $("qcard").querySelectorAll('input[type=radio]').forEach(r => {
+    r.addEventListener("change", () => { S.answers[r.dataset.key] = +r.value; render(S.cur); });
+  });
+  $("qcard").querySelectorAll('.key').forEach(b => {
+    b.addEventListener("mousedown", e => e.preventDefault());
+    b.addEventListener("click", () => insertAt($(b.dataset.for), b.dataset.ins));
+  });
+  $("bPrev").addEventListener("click", () => render(S.cur-1));
+  if(last) $("bFinish").addEventListener("click", askFinish);
+  else $("bNext").addEventListener("click", () => render(S.cur+1));
+  refreshDots();
+  window.scrollTo(0,0);
+}
+
+function insertAt(inp, ch){
+  const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0,s) + ch + inp.value.slice(e);
+  inp.focus();
+  inp.setSelectionRange(s+1, s+1);
+  S.answers[inp.dataset.key] = inp.value; refreshDots();
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------- Тексеру ---------- */
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }
+function parseAns(raw){
+  if(raw === undefined) return null;
+  let s = String(raw).trim().replace(/\s+/g,"").replace(/[−–—]/g,"-").replace(/,/g,".");
+  if(s === "") return null;
+  const fr = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(fr){
+    const a = parseFloat(fr[1]), b = parseFloat(fr[2]);
+    if(b === 0) return null;
+    return { value:a/b, isFrac:true, intFrac:Number.isInteger(a)&&Number.isInteger(b), a, b };
+  }
+  if(/^-?\d+(\.\d+)?$/.test(s)) return { value:parseFloat(s), isFrac:false };
+  return null;
+}
+function checkPart(p, raw){
+  if(p.type === "mc") return raw === p.ans;
+  const r = parseAns(raw);
+  if(!r) return false;
+  if(Math.abs(r.value - p.ans) > 1e-9) return false;
+  if(p.irr){ if(!r.isFrac || !r.intFrac || gcd(r.a,r.b) !== 1) return false; }
+  return true;
+}
+
+/* ---------- Аяқтау ---------- */
+function askFinish(){
+  const empty = S.tasks.map((_,i)=>i).filter(i => !taskDone(i)).map(i=>i+1);
+  $("confirmText").innerHTML = empty.length
+    ? `Толық орындалмаған тапсырмалар: <b>${empty.join(", ")}</b>. Тестті аяқтағаннан кейін жауаптарды өзгерту мүмкін емес. Аяқтайсыз ба?`
+    : `Барлық тапсырмаға жауап берілді. Тестті аяқтағаннан кейін жауаптарды өзгерту мүмкін емес. Аяқтайсыз ба?`;
+  $("ovConfirm").classList.add("show");
+}
+$("btnConfNo").addEventListener("click", () => $("ovConfirm").classList.remove("show"));
+$("btnConfYes").addEventListener("click", () => { $("ovConfirm").classList.remove("show"); finish(false); });
+
+function finish(byTimer){
+  if(S.finished) return;
+  S.finished = true;
+  clearInterval(S.timerId);
+  document.removeEventListener("visibilitychange", onVis);
+  $("ovWarn").classList.remove("show"); $("ovConfirm").classList.remove("show");
+
+  let raw = 0; const perTask = [];
+  S.tasks.forEach((t,i) => {
+    let got = 0; const marks = [];
+    t.parts.forEach((p,j) => {
+      const ok = checkPart(p, S.answers[i+"_"+j]);
+      if(ok) got++;
+      const a = S.answers[i+"_"+j];
+      const shown = p.type==="mc" ? (a===undefined ? "—" : String.fromCharCode(65+a)) : (a===undefined||String(a).trim()==="" ? "—" : String(a).trim());
+      marks.push((t.parts.length>1 ? (j===0?"а":"ә")+") " : "") + shown + (ok?" ✓":" ✗"));
+    });
+    raw += got;
+    perTask.push({ n:i+1, got, max:t.pts, marks });
+  });
+  const penalty = S.hides > 0 ? 1 : 0;
+  const final = Math.max(0, raw - penalty);
+  const spent = Math.round((Math.min(Date.now(), S.endAt) - S.started)/1000);
+
+  S.sentData = {
+    test: TEST_NAME,
+    fio: S.fio, cls: S.cls, variant: S.v + "-нұсқа",
+    score: final, max: MAX_SCORE, raw: raw, penalty: penalty,
+    hidden: S.hides > 0 ? "Иә" : "Жоқ", hides: S.hides,
+    spent: String(Math.floor(spent/60)).padStart(2,"0")+":"+String(spent%60).padStart(2,"0"),
+    byTimer: byTimer ? "Иә" : "Жоқ",
+    details: perTask.map(p => `${p.n}: ${p.got}/${p.max} [${p.marks.join("; ")}]`).join(" | ")
+  };
+
+  $("scrTest").classList.add("hidden");
+  $("scrRes").classList.remove("hidden");
+  let h = `<h1>Тест аяқталды</h1>
+    <p class="sub">${escapeHtml(S.fio)} · ${S.cls} · ${S.v}-нұсқа</p>
+    ${byTimer ? `<p class="center warnc">Уақыт аяқталды – тест автоматты түрде тапсырылды.</p>` : ""}
+    <div class="res-score">${final} / ${MAX_SCORE}</div>`;
+  if(penalty) h += `<p class="center warnc">Тест кезінде бет ${S.hides} рет жасырылды – бағаңыз 1 балға төмендетілді (жинаған балл: ${raw}).</p>`;
+  h += `<table class="r"><tr><th>Тапсырма</th><th>Балл</th></tr>` +
+       perTask.map(p => `<tr><td>${p.n}-тапсырма</td><td class="${p.got===p.max?"ok":(p.got?"warnc":"bad")}">${p.got} / ${p.max}</td></tr>`).join("") +
+       `</table>
+       <p class="center info" id="sendStatus">Нәтиже жіберілуде…</p>
+       <div class="center hidden" id="retryBox"><button class="btn" id="btnRetry">Қайта жіберу</button></div>`;
+  $("resCard").innerHTML = h;
+  $("btnRetry").addEventListener("click", sendResult);
+  window.scrollTo(0,0);
+  sendResult();
+}
+
+function sendResult(){
+  const st = $("sendStatus");
+  $("retryBox").classList.add("hidden");
+  if(!SCRIPT_URL || SCRIPT_URL.indexOf("http") !== 0){
+    st.innerHTML = `<span class="warnc">Apps Script сілтемесі көрсетілмеген – нәтиже кестеге жіберілмеді. Мұғалімге хабарлаңыз.</span>`;
+    return;
+  }
+  st.textContent = "Нәтиже жіберілуде…";
+  fetch(SCRIPT_URL, {
+    method:"POST", mode:"no-cors",
+    headers:{ "Content-Type":"text/plain;charset=utf-8" },
+    body: JSON.stringify(S.sentData)
+  }).then(() => {
+    st.innerHTML = `<span class="ok">Нәтиже мұғалімге жіберілді. Бетті жабуға болады.</span>`;
+    window.removeEventListener("beforeunload", onUnload);
+  }).catch(() => {
+    st.innerHTML = `<span class="bad">Нәтиже жіберілмеді. Интернетті тексеріп, қайта жіберіңіз.</span>`;
+    $("retryBox").classList.remove("hidden");
+  });
+}
+</script>
+</body>
+</html>
